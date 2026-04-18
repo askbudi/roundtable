@@ -1,6 +1,9 @@
 # Roundtable AI MCP Server
 
 [![PyPI version](https://badge.fury.io/py/roundtable-ai.svg)](https://badge.fury.io/py/roundtable-ai)
+[![Tests](https://github.com/allwiya/roundtable/actions/workflows/test.yml/badge.svg)](https://github.com/allwiya/roundtable/actions/workflows/test.yml)
+[![CodeQL](https://github.com/allwiya/roundtable/actions/workflows/codeql.yml/badge.svg)](https://github.com/allwiya/roundtable/actions/workflows/codeql.yml)
+[![codecov](https://codecov.io/gh/allwiya/roundtable/branch/main/graph/badge.svg)](https://codecov.io/gh/allwiya/roundtable)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
@@ -11,7 +14,7 @@ Stop copy-pasting between AI models. Roundtable AI is a local MCP server that le
 **Key Features:**
 - **Context Continuity**: Shared project context across all sub-agents
 - **Parallel Execution**: All agents work simultaneously
-- **Model Specialization**: Right AI for each task (Gemini's 1M context, Claude's reasoning, Codex's implementation)
+- **Model Specialization**: Right AI for each task (Gemini's 1M context, Claude's reasoning, Codex's implementation, Qwen's code generation)
 - **Zero Markup**: Uses your existing CLI tools and API subscriptions
 - **26+ IDE Support**: Works with Claude Code, Cursor, VS Code, JetBrains, and more
 
@@ -31,8 +34,11 @@ Stop copy-pasting between AI models. Roundtable AI is a local MCP server that le
 ## Quick Start
 
 ```bash
-# Install Roundtable AI
+# Install Roundtable AI (standard)
 pip install roundtable-ai
+
+# Or from GitHub (until PyPI merge)
+pip install git+https://github.com/allwiya/roundtable.git@v0.5.0
 
 # Check available AI tools
 roundtable-ai --check
@@ -41,12 +47,12 @@ roundtable-ai --check
 roundtable-ai
 
 # Use specific assistants only
-roundtable-ai --agents codex,claude
+roundtable-ai --agents codex,claude,qwen
 ```
 
 **One-liner for Claude Code:**
 ```bash
-claude mcp add roundtable-ai -- roundtable-ai --agents gemini,claude,codex,cursor
+claude mcp add roundtable-ai -- roundtable-ai --agents gemini,claude,codex,cursor,qwen
 ```
 
 **Try this multi-agent prompt in your IDE:**
@@ -230,10 +236,20 @@ Aggregate findings into a performance optimization plan with measurable improvem
 pip install roundtable-ai
 ```
 
+**Alternative (until PyPI merge):**
+```bash
+pip install git+https://github.com/allwiya/roundtable.git@v0.5.0
+```
+
 ### Using UV/UVX (Recommended for faster installs)
 
 ```bash
 uvx roundtable-ai@latest
+```
+
+**Alternative (until PyPI merge):**
+```bash
+uvx --from git+https://github.com/allwiya/roundtable.git@v0.5.0 roundtable-ai
 ```
 
 ## IDE Integration
@@ -274,7 +290,7 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=roundtable-ai&config=eyJ0eXB
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -292,7 +308,7 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=roundtable-ai&config=eyJ0eXB
         "roundtable-ai@latest"
       ],
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -310,7 +326,7 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=roundtable-ai&config=eyJ0eXB
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -325,7 +341,7 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=roundtable-ai&config=eyJ0eXB
       "command": "uvx",
       "args": ["roundtable-ai@latest"],
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -343,7 +359,7 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=roundtable-ai&config=eyJ0eXB
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -358,7 +374,7 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=roundtable-ai&config=eyJ0eXB
       "command": "uvx",
       "args": ["roundtable-ai@latest"],
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -375,7 +391,7 @@ cursor://anysphere.cursor-deeplink/mcp/install?name=roundtable-ai&config=eyJ0eXB
 [mcp_servers.roundtable-ai]
 command = "roundtable-ai"
 args = []
-env = { "CLI_MCP_SUBAGENTS" = "codex,claude,cursor,gemini" }
+env = { "CLI_MCP_SUBAGENTS" = "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo" }
 ```
 
 **Using UVX:**
@@ -384,7 +400,7 @@ env = { "CLI_MCP_SUBAGENTS" = "codex,claude,cursor,gemini" }
 [mcp_servers.roundtable-ai]
 command = "uvx"
 args = ["roundtable-ai@latest"]
-env = { "CLI_MCP_SUBAGENTS" = "codex,claude,cursor,gemini" }
+env = { "CLI_MCP_SUBAGENTS" = "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo" }
 ```
 
 ### 6. Windsurf
@@ -398,7 +414,7 @@ env = { "CLI_MCP_SUBAGENTS" = "codex,claude,cursor,gemini" }
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -413,7 +429,7 @@ env = { "CLI_MCP_SUBAGENTS" = "codex,claude,cursor,gemini" }
       "command": "uvx",
       "args": ["roundtable-ai@latest"],
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -431,7 +447,7 @@ env = { "CLI_MCP_SUBAGENTS" = "codex,claude,cursor,gemini" }
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -446,7 +462,7 @@ env = { "CLI_MCP_SUBAGENTS" = "codex,claude,cursor,gemini" }
       "command": "uvx",
       "args": ["roundtable-ai@latest"],
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -467,25 +483,42 @@ Roundtable AI integrates with **26+ different IDEs and AI coding tools**:
   "command": "roundtable-ai",
   "transport": "stdio",
   "env": {
-    "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+    "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
   }
 }
 ```
 
 #### GitHub Copilot
 
+**Standard Configuration** (recommended):
 ```json
 {
   "github.copilot.mcp.servers": {
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
 }
 ```
+
+**Alternative Configuration** (if ENV variables don't work):
+```json
+{
+  "github.copilot.mcp.servers": {
+    "roundtable-ai": {
+      "command": "roundtable-ai",
+      "args": [
+        "--agents=codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
+      ]
+    }
+  }
+}
+```
+
+> **Note**: GitHub Copilot CLI has a known bug with environment variables. If the standard configuration doesn't work, use the alternative format with `args` instead of `env`.
 
 ---
 
@@ -503,7 +536,7 @@ Roundtable AI integrates with **26+ different IDEs and AI coding tools**:
      "command": "roundtable-ai",
      "transport": "stdio",
      "env": {
-       "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini",
+       "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo",
      }
    }
    ```
@@ -522,7 +555,7 @@ Create `mcp_config.json` in your project root:
       "command": "roundtable-ai",
       "transport": "stdio",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -543,7 +576,7 @@ Add to `settings.json` (Cmd/Ctrl + ,):
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -568,7 +601,7 @@ Edit `~/.gemini/settings.json`:
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -596,7 +629,7 @@ rovo mcp list
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -615,7 +648,7 @@ Edit configuration in `~/.aws/q-developer/config.json`:
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -635,7 +668,7 @@ Create or edit `crush.json` in your project:
       "command": "roundtable-ai",
       "transport": "stdio",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -656,7 +689,7 @@ Configure via Warp settings:
      "name": "roundtable-ai",
      "command": "roundtable-ai",
      "env": {
-       "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+       "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
      }
    }
    ```
@@ -677,7 +710,7 @@ Edit `~/.config/claude_desktop_config.json`:
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -701,7 +734,7 @@ Edit `~/.config/claude_desktop_config.json`:
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -736,7 +769,7 @@ Configure in Perplexity settings:
       "roundtable-ai": {
         "command": "roundtable-ai",
         "env": {
-          "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+          "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
         }
       }
     }
@@ -756,7 +789,7 @@ Add to Qodo Gen configuration:
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -779,7 +812,7 @@ Add to `opencode_config.json`:
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -795,7 +828,7 @@ Edit `config.toml`:
 ```toml
 [mcp_servers.roundtable-ai]
 command = "roundtable-ai"
-env = { CLI_MCP_SUBAGENTS = "codex,claude,cursor,gemini" }
+env = { CLI_MCP_SUBAGENTS = "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo" }
 ```
 
 </details>
@@ -810,7 +843,7 @@ Configure in `~/.kiro/config.json`:
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -830,7 +863,7 @@ Add to Trae workspace configuration:
       "roundtable-ai": {
         "command": "roundtable-ai",
         "env": {
-          "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+          "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
         }
       }
     }
@@ -855,7 +888,7 @@ Add to Trae workspace configuration:
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -874,7 +907,7 @@ Configure via Zencoder settings panel:
     "roundtable-ai": {
       "command": "roundtable-ai",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -894,7 +927,7 @@ Add to Augment Code workspace settings:
       "command": "roundtable-ai",
       "transport": "stdio",
       "env": {
-        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+        "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
       }
     }
   }
@@ -914,7 +947,7 @@ Configure in Roo Code project settings:
       "roundtable-ai": {
         "command": "roundtable-ai",
         "env": {
-          "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini"
+          "CLI_MCP_SUBAGENTS": "codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
         }
       }
     }
@@ -931,7 +964,7 @@ Configure in Roo Code project settings:
 #### Environment Variables Reference
 ```bash
 # Specify which AI assistants to enable
-CLI_MCP_SUBAGENTS="codex,claude,cursor,gemini"
+CLI_MCP_SUBAGENTS="codex,claude,cursor,gemini,qwen,kiro,copilot,grok,kilocode,crush,opencode,antigravity,factory,rovo"
 
 
 # Enable debug logging
@@ -994,6 +1027,12 @@ export CLI_MCP_IGNORE_AVAILABILITY=true
 
 # Enable debug logging
 export CLI_MCP_DEBUG=true
+
+# Enable verbose output
+export CLI_MCP_VERBOSE=true
+
+# Enable metrics collection (OPTIONAL)
+export CLI_MCP_METRICS=true
 ```
 
 ### Command Line Options
@@ -1016,6 +1055,50 @@ Options:
 3. Commit your changes (`git commit -m 'Add some amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
+
+### Development Setup
+
+```bash
+# Clone repository
+git clone https://github.com/yourusername/roundtable.git
+cd roundtable
+
+# Install development dependencies
+pip install -e ".[dev]"
+
+# Or use the setup script
+./scripts/setup-dev.sh
+```
+
+### Running Tests
+
+```bash
+# Run all tests
+pytest
+
+# Run with coverage
+pytest --cov --cov-report=html
+
+# Run specific test types
+pytest -m unit          # Unit tests only
+pytest -m integration   # Integration tests only
+
+# Run specific test file
+pytest tests/unit/test_server_config.py
+```
+
+### Code Quality
+
+```bash
+# Format code
+black .
+
+# Lint code
+ruff check .
+
+# Type checking
+mypy roundtable_mcp_server
+```
 
 ## License
 
